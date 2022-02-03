@@ -33,6 +33,8 @@ cd setups/northsea
 gotm
 ```
 
+This should perform a GOTM-FABM-ERSEM simulation for a North Sea site.
+
 ## Manual installation
 
 If you are not using Anaconda, you manually need to ensure you have all required software installed:
