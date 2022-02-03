@@ -26,6 +26,13 @@ conda activate metu-bb
 bash ./install
 ```
 
+If these commands complete successfully, you can verify that GOTM-FABM works by executing the following:
+
+```
+cd setups/northsea
+gotm
+```
+
 ## Manual installation
 
 If you are not using Anaconda, you manually need to ensure you have all required software installed:
