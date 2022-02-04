@@ -26,7 +26,7 @@ conda activate metu-bb
 bash ./install
 ```
 
-## or - manual installation
+## or manually
 
 If you are not using Anaconda, you manually need to ensure you have all required software installed:
 
@@ -57,6 +57,12 @@ gotm
 ```
 
 This should perform a GOTM-FABM-ERSEM simulation for a North Sea site.
+
+View the results using PyNcView:
+
+```
+pyncview results.nc
+```
 
 ## Staying up to date
 
