@@ -35,6 +35,7 @@ If you are not using Anaconda, you manually need to ensure you have all required
 * [Python](https://www.python.org) 3.8 or higher with [NumPy](https://numpy.org), [netCDF4](https://unidata.github.io/netcdf4-python/)
 
 Non-standard Python packages required are:
+* [SALib](https://salib.readthedocs.io/en/latest/): pip install salib
 * [PyNcView](https://github.com/BoldingBruggeman/pyncview): pip install pyncview
 * [ParSAC](https://github.com/BoldingBruggeman/parsac): pip install -e extern/parsac
 * [ParallelPython](https://www.parallelpython.com/): pip install https://www.parallelpython.com/downloads/pp/pp-1.6.4.4.zip
