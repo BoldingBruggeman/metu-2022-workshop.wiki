@@ -16,11 +16,10 @@
 * Demo: pyfabm (binder?)
 * Hands-on: exploring behaviour of new process in pyfabm
 
-## Day 3: sensitivity analysis and calibration with parsac
+## Day 3: sensitivity analysis and calibration with [parsac](https://github.com/BoldingBruggeman/parsac)
 * Presentation: Introduction to parsac
 * Demo: performing sensitivity analysis
 * Hands-on
-* Day 3 [sensitivity analysis and calibration with parsac]: afternoon
 * Presentation: using parsac for model calibration
 * Demo
 * Hands-on
