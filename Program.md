@@ -2,7 +2,7 @@
 * Presentation: introduction to GOTM (1 hr)
 * Demo: iGOTM
 * Presentation: introduction to FABM (1 hr)
-* <ensure participant systems are ready>
+* Ensure participant systems are ready to run GOTM-FABM
 * Hands-on: interactively using GOTM on participant workstations (compiling, running, visualizing output)
 * Presentation/demo: adapting downloaded iGOTM setup for FABM
 * Presentation: overview of existing BGC models in FABM
