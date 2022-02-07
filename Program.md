@@ -13,7 +13,7 @@
 ## Day 2: developing with FABM
 * morning
   * Presentation: developing with FABM
-  * Demo/hands-on: creating a new FABM model
+  * Demo/hands-on: creating a new FABM model. [Instructions](https://github.com/fabm-model/fabm/wiki/Developing-a-new-biogeochemical-model)
   * Demo: pyfabm (binder?)
   * Hands-on: exploring behaviour of new process in pyfabm
 * afternoon
