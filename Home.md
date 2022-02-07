@@ -54,7 +54,7 @@ If the installation completes successfully, you can verify that GOTM-FABM works 
 
 ```
 cd setups/northsea
-gotm
+~/.local/bin/gotm
 ```
 
 This should perform a GOTM-FABM-ERSEM simulation for a North Sea site.
