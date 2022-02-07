@@ -3,12 +3,12 @@
   * Presentation: introduction to GOTM (1 hr)
   * Demo: [iGOTM](http://igotm.bolding-bruggeman.com)
 * afternoon
-  * Presentation: introduction to FABM (1 hr)
+  * Presentation: introduction to [FABM](https://fabm.net) (1 hr)
   * Ensure participant systems are ready to run GOTM-FABM: [instructions](Home#using-conda)
   * Hands-on: interactively using GOTM on participant workstations (compiling, running, visualizing output)
   * Presentation/demo: adapting downloaded iGOTM setup for FABM
-  * Presentation: overview of existing BGC models in FABM
-  * Hands-on: running with BGC
+  * Presentation: overview of existing biogeochemical models in FABM
+  * Hands-on: running with biogeochemistry
 
 ## Day 2: developing with FABM
 * morning
