@@ -8,7 +8,7 @@
   * Hands-on: interactively using GOTM on participant workstations (compiling, running, visualizing output)
   * Presentation/demo: adapting downloaded iGOTM setup for FABM
   * Presentation: overview of existing biogeochemical models in FABM
-  * Hands-on: running with biogeochemistry
+  * Hands-on: running with biogeochemistry: [generic instructions](https://github.com/fabm-model/fabm/wiki/GOTM#setting-up-a-simulation-with-fabm-support)
 
 ## Day 2: developing with FABM
 * morning
