@@ -84,3 +84,31 @@ git pull --recurse-submodules
 git submodule update --init --recursive
 bash ./install
 ```
+
+## From iGOTM to GOTM
+
+* Modify gotm.yaml
+  * Reduce time step: `time/dt` = 600
+  * Activate fabm: `fabm/use` = `true`
+  * Additional output: under output/result/variables, remove all items and then add `-source: /*`
+* Add `fabm.yaml` by copying one of:
+  * `<REPODIR>/extern/ersem/testcases/fabm-ersem-15.06-L4-ben-docdyn-iop.yaml`
+  * `<REPODIR>/extern/fabm/testcases/fabm-msi-ergom1.yaml`
+* To prescribe additional forcing variables (ERSEM only)
+  * in `gotm.yaml`, under `fabm/input`, add:
+    ```
+    mole_fraction_of_carbon_dioxide_in_air: 414.
+    absorption_of_silt: 0.05
+    ```
+* To prescribe depth-varying initial profiles for pelagic biogeochecical variables:
+  * Link BGC variables to data files in `gotm.yaml`, under `fabm/input`. For each variable, add:
+    ```
+    <VARIABLENAME>:
+      method: file
+      file: <PATH>
+      scale_factor: 1.  # optional
+      relax_tau: 1.e15  # optional
+    ```
+    For ERSEM, you can use the World Ocean Atlas and GLODAP profiles that iGOTM provides. Specifically: phosphate (variable name `N1/p`, file `phosphate.dat`, nitrate (variable name `N3/n`, file `nitrate.dat`), silicate (variable name `N5/s`, file `silicate.dat`), oxygen (variable name `O2/o`, file `oxygen.dat`), total dissolved inorganic carbon (variable name `O3/c`, file `TCO2.dat`).
+
+
