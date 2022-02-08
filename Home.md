@@ -87,10 +87,11 @@ bash ./install
 
 ## From iGOTM to GOTM
 
-* Modify gotm.yaml
+* Modify `gotm.yaml`:
   * Reduce time step: `time/dt` = 600
   * Activate fabm: `fabm/use` = `true`
   * Additional output: under output/result/variables, remove all items and then add `-source: /*`
+  * You may also need to set `fabm/repair_state` to `true` to clip out-of-bound (negative) variable values. But we advise to do this only if necessary: if the biogeochemical model crashed with a variable that is only a little ouyt of bounds, and either you have a reasonably idea why that happened, or you've found that reducing the time step prevents or delays this problem.
 * Add `fabm.yaml` by copying one of:
   * `<REPODIR>/extern/ersem/testcases/fabm-ersem-15.06-L4-ben-docdyn-iop.yaml`
   * `<REPODIR>/extern/fabm/testcases/fabm-msi-ergom1.yaml`
