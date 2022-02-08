@@ -73,7 +73,7 @@ To update this repository *including its submodules (GOTM, FABM, parsac)*, make 
 git pull --recurse-submodules
 git submodule update --init --recursive
 conda env update -f environment.yml
-conda activate eat
+conda activate metu-bb
 bash ./install
 ```
 
