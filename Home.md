@@ -85,7 +85,7 @@ git submodule update --init --recursive
 bash ./install
 ```
 
-## From iGOTM to GOTM
+## From iGOTM to GOTM-FABM
 
 * Modify `gotm.yaml`:
   * Reduce time step: `time/dt` = 600
@@ -112,4 +112,73 @@ bash ./install
     ```
     For ERSEM, you can use the World Ocean Atlas and GLODAP profiles that iGOTM provides. Specifically: phosphate (variable name `N1/p`, file `phosphate.dat`, nitrate (variable name `N3/n`, file `nitrate.dat`), silicate (variable name `N5/s`, file `silicate.dat`), oxygen (variable name `O2/o`, file `oxygen.dat`), total dissolved inorganic carbon (variable name `O3/c`, file `TCO2.dat`).
 
+## A new phytoplankton model
+
+```
+#include "fabm_driver.h"
+
+module jorn_phyto
+
+   use fabm_types
+
+   implicit none
+
+   private
+
+   type, extends(type_base_model), public :: type_jorn_phyto
+      ! Add variable identifiers and parameters here.
+      type (type_state_variable_id) :: id_n, id_p
+      type (type_dependency_id) :: id_par
+      real(rk) :: w, mu
+   contains
+      procedure :: initialize
+      ! Reference model procedures here.
+      procedure :: do
+   end type
+
+contains
+
+   subroutine initialize(self, configunit)
+      class (type_jorn_phyto), intent(inout), target :: self
+      integer,                          intent(in)            :: configunit
+ 
+      ! Register model parameters and variables here.
+      call self%get_parameter(self%w, 'w', 'm d-1', 'vertical velocity', default=0._rk)
+      call self%get_parameter(self%mu, 'mu', 'd-1', 'max growth rate', default=1._rk)
+      call self%register_state_variable(self%id_n, 'n', 'mmol N m-3', 'nutrient')
+      call self%register_state_variable(self%id_p, 'p', 'mmol N m-3', 'phytoplankton', vertical_movement=self%w/86400)
+      call self%register_dependency(self%id_par, standard_variables%downwelling_photosynthetic_radiative_flux)
+   end subroutine initialize
+
+   subroutine do(self, _ARGUMENTS_DO_)
+      class (type_jorn_phyto), intent(in) :: self
+      _DECLARE_ARGUMENTS_DO_
+      
+      real(rk) :: n,p,r,par
+      _LOOP_BEGIN_
+         _GET_(self%id_n, n)
+         _GET_(self%id_p, p)
+         _GET_(self%id_par, par)
+         r = self%mu/86400 * n/(n+2._rk) * par/(par+10._rk) * p - 0.05_rk/86400 * p
+         _ADD_SOURCE_(self%id_p, r)
+         _ADD_SOURCE_(self%id_n, -r)
+      _LOOP_END_
+   end subroutine do
+
+end module
+```
+
+with `fabm.yaml`:
+
+```
+instances:
+  foo:
+    model: jorn/phyto
+    initialization:
+      n: 5
+      p: 0.01
+    parameters:
+      w: -1
+      mu: 1
+```
 
