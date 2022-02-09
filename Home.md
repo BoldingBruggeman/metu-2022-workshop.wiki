@@ -200,7 +200,7 @@ port=`python -c 'import random; print(random.randint(49152,65535))'`
 echo Starting ppserver on $nodes
 for machine in $nodes
 do
-  ssh machine nohup ppserver -t 3600 -s $secret -p $port -r & >./nohup.out 2>./nohup.err &
+  ssh machine conda activate metu-bb && nohup ppserver -t 3600 -s $secret -p $port -r > ./nohup.out 2> ./nohup.err &
 done
 
 # The syntax below assumes the system where this script runs is either (a) not meant to run jobs itself, or (b) already part of $nodes
