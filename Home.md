@@ -18,7 +18,7 @@ After this, restart your shell by logging out and back in.
 
 Now obtain the repository with setups and scripts:
 
-```
+```bash
 git clone --recursive https://github.com/BoldingBruggeman/metu-2022-workshop.git
 cd metu-2022-workshop
 conda env create -f environment.yml
@@ -69,7 +69,7 @@ pyncview results.nc
 
 To update this repository *including its submodules (GOTM, FABM, parsac)*, make sure you are in the `metu-2022-workshop` directory and execute:
 
-```
+```bash
 git pull --recurse-submodules
 git submodule update --init --recursive
 conda env update -f environment.yml
@@ -79,7 +79,7 @@ bash ./install
 
 If you do not use Anaconda, you can skip the two `conda` commands in the above - and do:
 
-```
+```bash
 git pull --recurse-submodules
 git submodule update --init --recursive
 bash ./install
@@ -97,13 +97,13 @@ bash ./install
   * `<REPODIR>/extern/fabm/testcases/fabm-msi-ergom1.yaml`
 * To prescribe additional forcing variables (ERSEM only)
   * in `gotm.yaml`, under `fabm/input`, add:
-    ```
+    ```yaml
     mole_fraction_of_carbon_dioxide_in_air: 414.
     absorption_of_silt: 0.05
     ```
 * To prescribe depth-varying initial profiles for pelagic biogeochecical variables:
   * Link BGC variables to data files in `gotm.yaml`, under `fabm/input`. For each variable, add:
-    ```
+    ```yaml
     <VARIABLENAME>:
       method: file
       file: <PATH>
@@ -170,7 +170,7 @@ end module
 
 with `fabm.yaml`:
 
-```
+```yaml
 instances:
   foo:
     model: jorn/phyto
