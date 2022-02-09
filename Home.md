@@ -182,3 +182,27 @@ instances:
       mu: 1
 ```
 
+# Parsac on a cluster without queuing system
+
+You can use the following bash script to run on multiple nodes:
+
+```bash
+nodes="machine1 machine2"
+
+export PYTHONUNBUFFERED=TRUE
+
+# Generate secret for Parallel Python authentication between server and client
+secret=`cat /dev/urandom | tr -cd 'a-f0-9' | head -c 32`
+
+# Pick IP port for Parallel Python communication (IANA: use 49152 to 65535 for dynamic/private ports)
+port=`python -c 'import random; print(random.randint(49152,65535))'`
+
+echo Starting ppserver on $nodes
+for machine in $nodes
+do
+  ssh machine nohup ppserver -t 3600 -s $secret -p $port -r & >./nohup.out 2>./nohup.err &
+done
+
+# The syntax below assumes the system where this script runs is either (a) not meant to run jobs itself, or (b) already part of $nodes
+parsac calibration run --ppservers $nodes --ncpus 0 --secret=$secret <XML>
+```
