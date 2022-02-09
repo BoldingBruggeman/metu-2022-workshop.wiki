@@ -85,7 +85,7 @@ git submodule update --init --recursive
 bash ./install
 ```
 
-## From iGOTM to GOTM-FABM
+# From iGOTM to GOTM-FABM
 
 * Modify `gotm.yaml`:
   * Reduce time step: `time/dt` = 600
@@ -112,9 +112,9 @@ bash ./install
     ```
     For ERSEM, you can use the World Ocean Atlas and GLODAP profiles that iGOTM provides. Specifically: phosphate (variable name `N1/p`, file `phosphate.dat`, nitrate (variable name `N3/n`, file `nitrate.dat`), silicate (variable name `N5/s`, file `silicate.dat`), oxygen (variable name `O2/o`, file `oxygen.dat`), total dissolved inorganic carbon (variable name `O3/c`, file `TCO2.dat`).
 
-## A new phytoplankton model
+# A new phytoplankton model
 
-```
+```Fortran
 #include "fabm_driver.h"
 
 module jorn_phyto
