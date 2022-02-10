@@ -215,8 +215,8 @@ parsac calibration run --ppservers $nodelist --ncpus 0 --secret=$secret <XML>
 
 ```
 #!/bin/bash
-#SBATCH --account=tra21_seamless
-#SBATCH --partition=g100_usr_prod
+#SBATCH --account=<ACCOUNT>
+#SBATCH --partition=<QUEUENAME>
 #SBATCH --nodes=4
 #SBATCH --ntasks-per-node 1
 #SBATCH --cpus-per-task 48
@@ -224,7 +224,7 @@ parsac calibration run --ppservers $nodelist --ncpus 0 --secret=$secret <XML>
 #SBATCH --output=%j.out
 #SBATCH --error=%j.err
 
-conda activate seamless-bb
+conda activate metu-bb
 export PYTHONUNBUFFERED=TRUE
 
 # Generate secret for Parallel Python authentication between server and client
@@ -242,6 +242,6 @@ echo Host names provided to parsac: $hostnames
 
 # launch the parsac job
 echo Starting parsac
-parsac sensitivity run --ppservers $hostnames --ncpus 0 --secret=$secret northsea_sa.pickle
+parsac sensitivity run --ppservers $hostnames --ncpus 0 --secret=$secret samsun.pickle
 echo Done
 ```
