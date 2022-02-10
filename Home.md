@@ -213,7 +213,7 @@ parsac calibration run --ppservers $nodelist --ncpus 0 --secret=$secret <XML>
 
 ## With SLURM
 
-```
+```bash
 #!/bin/bash
 #SBATCH --account=<ACCOUNT>
 #SBATCH --partition=<QUEUENAME>
